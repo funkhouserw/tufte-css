@@ -371,6 +371,24 @@
     line-height: inherit;
   }
 
+  /* Math, if the site renders it with KaTeX. KaTeX sets formulas at 1.21em, sized for Computer
+     Modern beside Computer Modern; beside ET Book that reads large, and inline formulas push
+     their lines apart. Display math stays in the text column and scrolls sideways when it's
+     wider, like a table. */
+  :where(.tufte .katex) {
+    font-size: 1.08em;
+  }
+  :where(.tufte .katex-display) {
+    margin-block: calc(var(--tufte-baseline) * 0.7);
+    padding-block: 0.25em; /* room for tall fractions inside the scroll box */
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+  }
+  :where(.tufte .katex-display > .katex) {
+    font-size: 1.15em;
+  }
+
   /* Tables: booktabs rules, sized to content, scrolling inside their wrapper. */
   :where(.tufte-table) {
     margin-block: calc(var(--tufte-baseline) * 0.7);

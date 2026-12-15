@@ -14,6 +14,7 @@ It keeps what makes Tufte CSS worth using (ET Book, the 55/45 feel of text and m
 | Notes too big for the margin | Not handled | Drawers, using the Popover API and CSS anchor positioning |
 | Colors | Light, plus a `prefers-color-scheme` dark mode | `light-dark()` tokens you can override on `.tufte` |
 | Authoring | HTML by hand | Plain Markdown through MDX (a rehype plugin builds sections, figures and image sizes), or React components: `Sidenote`, `MarginNote`, `Figure`, `Full`, `Epigraph`, `NewThought`, `Drawer` and more |
+| Math | None | Styles [KaTeX](https://katex.org) output if your site renders math: sized to sit beside ET Book, and display math stays in the text column and scrolls sideways, keyboard-reachable, when it's too wide |
 | Tailwind | None | Optional adapter (`src/tufte/tufte-tailwind.css`) with no Preflight |
 | JavaScript | None | None required. One optional 17-line script improves the sideways slide |
 | Tests | One Playwright regression test | About 165 Playwright tests per engine, across Chromium, Firefox and WebKit |
@@ -30,6 +31,14 @@ npm test           # the full suite on three engines
 ```
 
 Node 24 or newer.
+
+## Math
+
+The kit doesn't bundle a math renderer. If your site renders LaTeX with KaTeX at build time (for MDX, `remark-math` and `rehype-katex`, with `rehype-katex` before the kit's rehype plugin), the kit sizes it and keeps wide display math inside the text column. Load KaTeX's stylesheet in a sub-layer of the kit, so the kit's math rules win over it:
+
+```css
+@import 'katex/dist/katex.min.css' layer(tufte.vendor);
+```
 
 ## Status
 

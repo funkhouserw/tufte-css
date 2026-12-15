@@ -110,9 +110,19 @@ function addImageSizes(node, file) {
   for (const kid of node.children ?? []) addImageSizes(kid, file)
 }
 
+// Display math (from rehype-katex, if a site uses it) scrolls sideways when it is wider than
+// the text column, so like a table or a code block it takes keyboard focus.
+function focusableMath(node) {
+  if (node.type === 'element' && node.properties?.className?.includes?.('katex-display')) {
+    node.properties.tabIndex = 0
+  }
+  node.children?.forEach(focusableMath)
+}
+
 export default function rehypeTufte() {
   return (tree, file) => {
     assertNoBlockInParagraph(tree, file)
+    focusableMath(tree)
     addImageSizes(tree, file)
     tree.children = tree.children.map(figureFromParagraph)
     if (!tree.children.some((node) => isJsx(node, 'section'))) {
